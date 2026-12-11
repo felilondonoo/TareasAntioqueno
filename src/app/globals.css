@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 242 242 247;
+  --card: 255 255 255;
+  --fill: 118 118 128; /* usar con opacidad: bg-fill/10 */
+  --ink: 28 28 30;
+  --muted: 108 108 112;
+  --line: 60 60 67;
+  --accent: 0 122 255;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 0 0 0;
+    --card: 28 28 30;
+    --fill: 118 118 128;
+    --ink: 255 255 255;
+    --muted: 152 152 159;
+    --line: 84 84 88;
+    --accent: 10 132 255;
+    color-scheme: dark;
+  }
+}
+
+html,
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+/* iOS: evita el zoom automático al enfocar campos */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-card shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl bg-fill/10 px-3.5 py-3 text-[16px] text-ink outline-none placeholder:text-muted/70 focus:ring-2 focus:ring-accent/40 transition;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-semibold transition active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100 select-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:brightness-110;
+  }
+  .btn-tinted {
+    @apply btn bg-accent/10 text-accent hover:bg-accent/20;
+  }
+  .btn-gray {
+    @apply btn bg-fill/15 text-ink hover:bg-fill/20;
+  }
+  .btn-danger {
+    @apply btn bg-ios-red text-white hover:brightness-110;
+  }
+  .section-title {
+    @apply px-1 pb-1.5 text-[13px] font-semibold uppercase tracking-wide text-muted;
+  }
+  .hairline {
+    @apply border-line/15;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
